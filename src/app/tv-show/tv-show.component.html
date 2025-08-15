@@ -1,0 +1,49 @@
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+  <div class="carousel-inner">
+    @for (tvshow of tvshows.slice(25,32); track tvshow.id; let i = $index) {
+      <div class="carousel-item" [class.active]="i === 0">
+        <img [src]="'https://image.tmdb.org/t/p/original' + tvshow.backdrop_path"
+             class="d-block mt-5" id="image"
+             [alt]="tvshow.name" style="height: 900px; width:127rem;">
+        <div class="carousel-caption d-none d-md-block">
+          <h5 id="title">{{ tvshow.name }}</h5>
+          <p id="overview">{{tvshow.overview}} </p>
+          <div>
+                      <button id="watch"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-play-fill" viewBox="0 0 20 18">
+                      <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/>
+                      </svg>Watch</button>
+                      <button id="info" [routerLink]="['/details', 'tv', tvshow.id]"><img src='https://static-00.iconduck.com/assets.00/info-icon-256x256-ecao7r2x.png'  style="width:30px; height:30px; margin-right: 12px; margin-top: -2px; margin-bottom: 2px; filter:invert(1)">More Info</button>
+
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+  
+
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<!-- main content -->
+<div class="container-fluid py-1 mt-3">
+  <h1 class="heading mb-5">Popular TV Shows</h1>
+    <div class="row gx-1 gy-5">
+        @for (tvshow of tvshows.slice(0,64); track tvshows.id){
+            <div class="custom-col p-2">
+                
+                <app-cardtv [tvShow]="tvshow">
+                </app-cardtv>
+                
+            </div>
+        }
+        </div>
+</div>

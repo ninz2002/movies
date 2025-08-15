@@ -1,0 +1,10 @@
+<div class="card" style="width: 14rem; position:relative" [routerLink]="['/details', 'tv', tvShow.id]">
+  <img src="https://image.tmdb.org/t/p/w500{{tvShow.poster_path}}" class="card-img-top" alt="{{tvShow.name}} poster">
+  <div class="button">
+    <button id="play"><img src='https://static-00.iconduck.com/assets.00/play-icon-512x512-sgs7ivzk.png'  >
+     </button>
+  </div>
+  <div class="text-overlay">
+    <h1>{{tvShow.name}} </h1>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="container-fluid fixed-top" style="background-color: rgb(13, 13, 13);">
+  <div>
+    <ul>
+      <li class="sitename" routerLink="/">InfoFlicks🎬<br>
+        <p class="caption">Stream Smarter with InfoFlicks</p>
+      </li> 
+      <form class="d-flex position-relative" role="search">
+        <input 
+          class="form-control me-2" 
+          type="search" 
+          placeholder="Search for movies..." 
+          aria-label="Search"
+          [(ngModel)]="searchQuery"
+          name="searchQuery"
+          (input)="onSearchInput()"
+          (keydown.enter)="onSearch($event)"
+          />
+  
+          <!-- Search suggestions dropdown -->
+          @if (searchResults.length > 0 && searchQuery.trim()) {
+            <div class="search-dropdown position-absolute">
+              @for (movie of searchResults; track movie.id) {
+                <div class="search-item" (click)="selectMovie(movie)">
+                  <img [src]="'https://image.tmdb.org/t/p/w92' + movie.poster_path"
+                      class="search-poster">
+                  <span style="color:rgb(225, 181, 232); margin-right:10px;">{{ movie.title }} ({{ movie.release_date | date:'yyyy' }})</span>
+                </div>
+              }
+            </div>
+          }
+  
+          <button class="search-btn" type="button" (click)="onSearch($event)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+            </svg>
+          </button>
+      </form>
+      <li class="tabs" routerLink="/">Home</li>
+
+      <li class="dropdown">Genres 
+  <ul class="dropdown-menu"> 
+    <li routerLink="/genres/action">Action</li> 
+    <li routerLink="/genres/comedy">Comedy</li> 
+    <li routerLink="/genres/drama">Drama</li> 
+    <li routerLink="/genres/thriller">Thriller</li> 
+    <li routerLink="/genres/horror">Horror</li> 
+    <li routerLink="/genres/romance">Romance</li> 
+    <li routerLink="/genres/sci-fi">Sci-Fi</li> 
+  </ul> 
+</li>
+
+      <li class="tabs" routerLink="movies">Movies</li>
+      <li class="tabs" routerLink="tv-show">TV Shows</li>
+      <li class="tabs" routerLink="topRated">Top Rated</li>
+
+      <li><img src="https://i.pinimg.com/originals/69/a5/60/69a5602fb6377d1fef9bb45e8db9e415.jpg" class="profile rounded-circle"></li>
+    </ul>
+  </div>
+</div>

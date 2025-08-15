@@ -1,0 +1,13 @@
+<div class="container-fluid py-1 mt-5">
+  <h1 class="heading mb-4 text-capitalize">Top {{ genreName }} Movies</h1>
+    <div class="row gx-1 gy-5">
+        @for (movie of genreMovies; track movie.id){
+            <div class="col mb-4">
+                <app-cardm [movie]="movie">
+                </app-cardm>
+                
+            </div>
+        }
+        </div>
+</div>
+
